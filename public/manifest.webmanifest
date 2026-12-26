@@ -1,0 +1,17 @@
+{
+  "name": "Cashflow",
+  "short_name": "Cashflow",
+  "description": "Local-first personal finance dashboard on top of Actual Budget",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EAEFF5",
+  "theme_color": "#EAEFF5",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

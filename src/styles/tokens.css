@@ -1,0 +1,187 @@
+/* Cashflow Design Tokens — Native iOS 26 Liquid Glass System */
+
+:root {
+  color-scheme: light dark;
+
+  /* Typography — Native Apple SF Pro + SF Pro Rounded for warm numeric clarity */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", system-ui, sans-serif;
+  --font-numeric: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", system-ui, sans-serif;
+
+  /* Smooth Native iOS Radii */
+  --radius-pill: 999px;
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 15px;
+  --radius-sm: 10px;
+
+  /* Motion — Emil Kowalski / iOS Spring curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 120ms;
+  --dur-fast: 180ms;
+  --dur-sheet-in: 280ms;
+
+  /* Atmospheric iOS 26 Canvas — Calm organic light fields behind translucent glass */
+  --bg-canvas: light-dark(#e7eef6, #0a0d14);
+  --bg-atmosphere:
+    radial-gradient(
+      760px 560px at 16% 6%,
+      light-dark(rgba(130, 192, 250, 0.48), rgba(46, 112, 206, 0.32)),
+      transparent 66%
+    ),
+    radial-gradient(
+      720px 540px at 84% 12%,
+      light-dark(rgba(244, 208, 178, 0.42), rgba(30, 138, 126, 0.24)),
+      transparent 64%
+    ),
+    radial-gradient(
+      820px 580px at 54% 92%,
+      light-dark(rgba(168, 206, 244, 0.36), rgba(66, 86, 158, 0.24)),
+      transparent 68%
+    );
+
+  /* Native iOS 26 Frosted Liquid Glass — Soft internal luminescence, NO top bevel line */
+  --glass-surface: linear-gradient(
+    145deg,
+    light-dark(rgba(255, 255, 255, 0.72), rgba(44, 50, 66, 0.48)) 0%,
+    light-dark(rgba(255, 255, 255, 0.52), rgba(26, 30, 42, 0.46)) 100%
+  );
+  --glass-surface-hover: linear-gradient(
+    145deg,
+    light-dark(rgba(255, 255, 255, 0.84), rgba(56, 63, 82, 0.58)) 0%,
+    light-dark(rgba(255, 255, 255, 0.66), rgba(34, 40, 54, 0.56)) 100%
+  );
+  --glass-capsule: linear-gradient(
+    145deg,
+    light-dark(rgba(255, 255, 255, 0.76), rgba(48, 55, 72, 0.54)) 0%,
+    light-dark(rgba(255, 255, 255, 0.58), rgba(28, 33, 46, 0.52)) 100%
+  );
+  --glass-sheet: light-dark(rgba(246, 249, 253, 0.88), rgba(20, 24, 34, 0.92));
+  --glass-opaque: light-dark(#f8fafc, #181c26);
+
+  /* Subtle Inner Fill for Borderless Tonal Tiles Inside Glass */
+  --fill-subtle: light-dark(rgba(15, 23, 42, 0.045), rgba(255, 255, 255, 0.06));
+  --fill-hover: light-dark(rgba(15, 23, 42, 0.08), rgba(255, 255, 255, 0.11));
+  --fill-insight: light-dark(rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.045));
+  --fill-insight-hover: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.085));
+  --fill-row-card: light-dark(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.05));
+
+  /* Dynamic Hero Materiality — Subtle corner warmth/emerald whisper */
+  --hero-glow-positive: radial-gradient(
+    320px 200px at 96% 8%,
+    light-dark(rgba(34, 138, 86, 0.11), rgba(76, 214, 152, 0.13)),
+    transparent 70%
+  );
+  --hero-glow-negative: radial-gradient(
+    320px 200px at 96% 8%,
+    light-dark(rgba(176, 52, 43, 0.1), rgba(240, 125, 117, 0.13)),
+    transparent 70%
+  );
+
+  /* Whisper-soft uniform edge (Never reads as a sharp top wireframe line) */
+  --glass-edge: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.055));
+  --glass-edge-hover: light-dark(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.11));
+  --divider-hairline: light-dark(rgba(15, 23, 42, 0.07), rgba(255, 255, 255, 0.08));
+  --border-strong: light-dark(rgba(15, 23, 42, 0.18), rgba(255, 255, 255, 0.18));
+
+  /* Airy Centered Ambient Depth (No tight bottom shadow forcing top-border contrast) */
+  --shadow-glass-card:
+    0 18px 44px -16px light-dark(rgba(24, 42, 74, 0.11), rgba(0, 0, 0, 0.45));
+  --shadow-glass-capsule:
+    0 14px 34px -12px light-dark(rgba(24, 42, 74, 0.13), rgba(0, 0, 0, 0.5));
+  --backdrop-scrim: light-dark(rgba(18, 26, 40, 0.24), rgba(0, 0, 0, 0.56));
+
+  /* Deep Frosted Blur + Apple Vibrancy */
+  --blur-card: blur(38px) saturate(200%);
+  --blur-capsule: blur(32px) saturate(210%);
+
+  /* Semantic Text Hierarchy — Crisp, calm, WCAG AA >= 5:1 */
+  --ink-primary: light-dark(#141821, #eef2f8);
+  --ink-secondary: light-dark(#485062, #a5aec2);
+  --ink-tertiary: light-dark(#565f72, #8c96ab);
+  --ink-on-accent: #ffffff;
+
+  /* Apple iOS Calm Finance Palette */
+  --accent-blue: light-dark(#0062cc, #4da6ff);
+  --accent-blue-soft: light-dark(rgba(0, 98, 204, 0.11), rgba(77, 166, 255, 0.18));
+
+  --accent-income: light-dark(#136f41, #4cd698);
+  --accent-income-bar: light-dark(#228a56, #45c78c);
+  --accent-income-soft: light-dark(rgba(19, 111, 65, 0.11), rgba(76, 214, 152, 0.16));
+
+  --accent-expense: light-dark(#b0342b, #f07d75);
+  --accent-expense-bar: light-dark(#c6544b, #e6766e);
+  --accent-expense-soft: light-dark(rgba(176, 52, 43, 0.11), rgba(240, 125, 117, 0.16));
+
+  --accent-warn: light-dark(#944306, #f5be4f);
+  --accent-warn-soft: light-dark(rgba(148, 67, 6, 0.11), rgba(245, 190, 79, 0.16));
+  --accent-warn-soft-hover: light-dark(rgba(148, 67, 6, 0.18), rgba(245, 190, 79, 0.24));
+
+  /* Chart Surfaces — Swift Charts Luminous Vertical Gradients */
+  --chart-grid: light-dark(rgba(15, 23, 42, 0.055), rgba(255, 255, 255, 0.065));
+  --chart-bar-grad-in: linear-gradient(
+    to top,
+    light-dark(rgba(34, 138, 86, 0.78), rgba(69, 199, 140, 0.72)) 0%,
+    light-dark(#228a56, #52dca0) 100%
+  );
+  --chart-bar-grad-out: linear-gradient(
+    to top,
+    light-dark(rgba(198, 84, 75, 0.78), rgba(230, 118, 110, 0.72)) 0%,
+    light-dark(#c6544b, #f4877f) 100%
+  );
+  --chart-bar-muted-in: linear-gradient(
+    to top,
+    light-dark(rgba(34, 138, 86, 0.34), rgba(69, 199, 140, 0.28)) 0%,
+    light-dark(rgba(34, 138, 86, 0.56), rgba(69, 199, 140, 0.48)) 100%
+  );
+  --chart-bar-muted-out: linear-gradient(
+    to top,
+    light-dark(rgba(198, 84, 75, 0.34), rgba(230, 118, 110, 0.28)) 0%,
+    light-dark(rgba(198, 84, 75, 0.54), rgba(230, 118, 110, 0.48)) 100%
+  );
+  --chart-selected-bg: light-dark(rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.07));
+  --chart-hover-bg: light-dark(rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.038));
+
+  /* Group Breakdown Calm Apple Palette (5 desaturated editorial tones) */
+  --group-0: light-dark(#2b8a5e, #4ec991);
+  --group-1: light-dark(#2e73b8, #58a6ff);
+  --group-2: light-dark(#c57b2a, #e8a854);
+  --group-3: light-dark(#be564d, #e47d75);
+  --group-4: light-dark(#6c7486, #8f98ab);
+
+  /* Focus ring */
+  --focus-ring: light-dark(#0062cc, #60a5fa);
+
+  /* Layout */
+  --container-max: 1040px;
+}
+
+/* Reflect <meta name="color-scheme"> override in CSS */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Apple Increase Contrast accessibility support */
+@media (prefers-contrast: more) {
+  :root {
+    --glass-surface: var(--glass-opaque);
+    --glass-surface-hover: var(--glass-opaque);
+    --glass-capsule: var(--glass-opaque);
+    --glass-sheet: var(--glass-opaque);
+    --glass-edge: light-dark(rgba(15, 23, 42, 0.42), rgba(255, 255, 255, 0.45));
+    --divider-hairline: light-dark(rgba(15, 23, 42, 0.32), rgba(255, 255, 255, 0.32));
+    --ink-secondary: light-dark(#2c313d, #dde2ee);
+    --ink-tertiary: light-dark(#39404f, #c8d0e0);
+    --chart-bar-muted-in: var(--accent-income-bar);
+    --chart-bar-muted-out: var(--accent-expense-bar);
+  }
+}
