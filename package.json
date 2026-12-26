@@ -2,8 +2,9 @@
   "name": "cashflow",
   "version": "0.1.0",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
-  "description": "Local-first personal finance dashboard on top of Actual Budget (read-only prototype)",
+  "description": "Local-first, strictly read-only personal finance dashboard on top of Actual Budget",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "actual:serve": "tsx server/localServer.ts",
